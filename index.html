@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+ 
+<head>
+ 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+    <title>FitH</title>
+ 
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+ 
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+ 
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+ 
+</head>
+ 
+<body>
+ 
+    <div class="container">
+ 
+        <!-- SOL TARAF -->
+        <div class="left-side">
+ 
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <h1>FitH</h1>
+            </div>
+ 
+            <div class="text-content">
+ 
+                <div class="mini-badge">
+                    <i class="fa-solid fa-leaf"></i>
+                    Sağlıklı Yaşam Platformu
+                </div>
+ 
+                <h2>
+                    Kendine iyi bak, <br>
+                    yaşamın da sana iyi baksın.
+                </h2>
+ 
+                <p>
+                    Kişisel beslenme planını oluştur,
+                    su ve kalori takibini kolayca yönet.
+                </p>
+ 
+            </div>
+ 
+            <div class="melon-image">
+                <img src="images/melon.png" alt="melon">
+            </div>
+ 
+        </div>
+        <!-- SOL TARAF BİTTİ -->
+ 
+        <!-- SAĞ TARAF -->
+        <div class="right-side">
+ 
+            <div class="login-card">
+ 
+                <p class="welcome-text">FitH'e tekrar hoş geldin</p>
+                <h2>Giriş Yap</h2>
+                <div class="title-line"></div>
+ 
+                <form>
+ 
+                    <div class="input-box">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" placeholder="E-posta adresiniz">
+                    </div>
+ 
+                    <div class="input-box">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Şifreniz">
+                    </div>
+ 
+                    <div class="input-box">
+                        <i class="fa-regular fa-user"></i>
+                        <select class="custom-select">
+                            <option value="" disabled selected>
+Rol Seçiniz
+</option>
+
+<option value="Kullanıcı">
+Kullanıcı
+</option>
+
+<option value="Diyetisyen">
+Diyetisyen
+</option>
+
+<option value="Yönetici">
+Yönetici
+</option>
+                        </select>
+                    </div>
+ 
+                    <div class="options">
+                        <label>
+                            <input type="checkbox">
+                            Beni Hatırla
+                        </label>
+          
+                    </div>
+ 
+                    <button type="button" id="loginBtn">Giriş Yap</button>
+ 
+                </form>
+ 
+                <p class="register-text">
+                    Hesabınız yok mu? <a href="kayit.html">Kayıt Ol</a>
+                </p>
+ 
+
+ 
+            </div>
+ 
+        </div>
+        <!-- SAĞ TARAF BİTTİ -->
+ 
+    </div>
+ 
+    <script>
+
+document
+.getElementById("loginBtn")
+.addEventListener("click", async function(){
+
+    console.log("Buton çalıştı");
+
+    const email =
+    document.querySelector(
+        'input[type="email"]'
+    ).value;
+
+    const sifre =
+    document.querySelector(
+        'input[type="password"]'
+    ).value;
+
+    const role =
+    document.querySelector(
+        ".custom-select"
+    ).value;
+
+    try{
+
+        const response = await fetch(
+            "http://localhost:3000/login",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                    "application/json"
+                },
+
+                body: JSON.stringify({
+                    email: email,
+                    sifre: sifre,
+                    role: role
+                })
+            }
+        );
+
+        const data =
+        await response.json();
+        
+
+        console.log(data);
+        
+
+        if(data.success){
+            if(role === "Diyetisyen"){
+
+    localStorage.setItem(
+
+        "aktifDiyetisyen",
+
+        data.user.ad + " " +
+        data.user.soyad
+
+    );
+
+}
+
+    localStorage.setItem(
+    "kullaniciAdi",
+    data.user.ad
+);
+
+localStorage.setItem(
+    "kullaniciSoyadi",
+    data.user.soyad
+);
+
+localStorage.setItem(
+    "kilo",
+    data.user.kilo
+);
+
+localStorage.setItem(
+    "boy",
+    data.user.boy
+);
+
+localStorage.setItem(
+    "email",
+    data.user.email
+);
+
+localStorage.setItem(
+    "sifre",
+    sifre
+);
+
+localStorage.setItem(
+    "kullaniciId",
+    data.user.kullanici_id
+);
+
+    alert("Giriş başarılı 😎");
+
+    if(role === "Kullanıcı"){
+
+                window.location.href =
+                "dashboard.html";
+
+            }
+
+            else if(role === "Diyetisyen"){
+
+                window.location.href =
+                "diyetisyen.html";
+
+            }
+
+            else if(role === "Yönetici"){
+
+                window.location.href =
+                "admin.html";
+
+            }
+
+        }
+
+        else{
+
+            alert(
+                "Email, şifre veya rol hatalı"
+            );
+
+        }
+
+    }
+
+    catch(err){
+
+        console.log(err);
+
+        alert("Sunucu bağlantı hatası");
+
+    }
+
+});
+
+</script>
+     
+ 
+</body>
+ 
+</html>

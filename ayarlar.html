@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Ayarlar</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="settings-page">
+
+    <div class="settings-card">
+
+        <h1>
+            Ayarlar ⚙️
+        </h1>
+
+        <p class="settings-subtitle">
+            Hesap tercihlerini düzenle.
+        </p>
+
+        <!-- INPUT -->
+
+        <div class="settings-group">
+
+            <label>
+                Ad Soyad
+            </label>
+
+            <input 
+type="text"
+id="ayar-adsoyad"
+autocomplete="off"
+readonly
+onfocus="this.removeAttribute('readonly');">
+
+        </div>
+
+        <div class="settings-group">
+
+            <label>
+                E-posta
+            </label>
+
+            <input 
+type="email"
+id="ayar-email"
+autocomplete="new-password"
+readonly
+onfocus="this.removeAttribute('readonly');">
+
+        </div>
+
+        <!-- TOGGLES -->
+
+        <div class="toggle-row">
+
+            <span>
+                Bildirimleri Aç
+            </span>
+
+            <input
+            type="checkbox"
+            checked>
+
+        </div>
+
+        <div class="toggle-row">
+
+            <span>
+                Online Durumu Göster
+            </span>
+<input
+type="checkbox"
+id="darkToggle">
+
+        </div>
+
+       
+<!-- ŞİFRE DEĞİŞTİR -->
+<!-- ŞİFRE DEĞİŞTİR -->
+
+<div class="password-section">
+
+    <h3>Şifre Değiştir</h3>
+
+    <input
+type="password"
+id="eski-sifre"
+placeholder="Mevcut Şifre">
+
+<input
+type="password"
+id="yeni-sifre"
+placeholder="Yeni Şifre">
+
+<input
+type="password"
+id="tekrar-sifre"
+placeholder="Yeni Şifre Tekrar">
+
+    <button
+class="update-password"
+onclick="sifreDegistir()">
+
+    Şifreyi Güncelle
+
+</button>
+
+    </button>
+
+</div>
+
+<!-- KAYDET -->
+
+<button onclick="ayarlariKaydet()">
+Kaydet
+</button>
+<script>
+
+const passwordBtn =
+document.querySelector(
+".password-btn"
+);
+
+const passwordBox =
+document.getElementById(
+"passwordBox"
+);
+
+passwordBtn.onclick = function(){
+
+    passwordBox.classList.toggle(
+        "active"
+    );
+
+};
+
+</script>
+
+<script>
+
+/* SAYFA AÇILINCA */
+
+window.onload = function(){
+
+    document.getElementById(
+        "ayar-adsoyad"
+    ).value = "";
+
+    document.getElementById(
+        "ayar-email"
+    ).value = "";
+
+}
+
+/* AYAR KAYDET */
+
+function ayarlariKaydet(){
+
+    const adSoyad =
+    document.getElementById(
+        "ayar-adsoyad"
+    ).value;
+
+    localStorage.setItem(
+        "adSoyad",
+        adSoyad
+    );
+
+    alert("Ayarlar kaydedildi 😎");
+
+}
+
+/* ŞİFRE DEĞİŞTİR */
+
+function sifreDegistir(){
+
+    const eskiSifre =
+    document.getElementById(
+        "eski-sifre"
+    ).value;
+
+    const yeniSifre =
+    document.getElementById(
+        "yeni-sifre"
+    ).value;
+
+    const tekrarSifre =
+    document.getElementById(
+        "tekrar-sifre"
+    ).value;
+
+    const mevcutSifre =
+localStorage.getItem(
+    "sifre"
+);
+
+    /* ESKİ ŞİFRE YANLIŞ */
+
+    if(eskiSifre !== mevcutSifre){
+
+        alert(
+            "❌ Mevcut şifre yanlış!"
+        );
+
+        return;
+
+    }
+
+    /* YENİ ŞİFRELER AYNI DEĞİL */
+
+    if(yeniSifre !== tekrarSifre){
+
+        alert(
+            "❌ Yeni şifreler uyuşmuyor!"
+        );
+
+        return;
+
+    }
+
+    /* ŞİFRE KAYDET */
+
+    localStorage.setItem(
+    "sifre",
+    yeniSifre
+);
+
+fetch("http://localhost:3000/sifre-degistir", {
+
+    method: "POST",
+
+    headers: {
+
+        "Content-Type":
+        "application/json"
+
+    },
+
+    body: JSON.stringify({
+
+        email:
+        localStorage.getItem("email"),
+
+        yeniSifre:
+        yeniSifre
+
+    })
+
+});
+    alert(
+        "✅ Şifre başarıyla değiştirildi!"
+    );
+
+}
+
+</script>
+
+</body>
+
+</html>

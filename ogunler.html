@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FitH Öğünler</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h2>FitH</h2>
+
+        </div>
+
+        <ul>
+
+            <a href="dashboard.html">
+                <li>
+                    <i class="fa-solid fa-house"></i>
+                    Ana Sayfa
+                </li>
+            </a>
+
+            <a href="ogunler.html">
+                <li class="active">
+                    <i class="fa-solid fa-utensils"></i>
+                    Öğünler
+                </li>
+            </a>
+
+            <a href="su.html">
+                <li>
+                    <i class="fa-solid fa-glass-water"></i>
+                    Su Takibi
+                </li>
+            </a>
+
+            <a href="kalori.html">
+                <li>
+                    <i class="fa-solid fa-fire"></i>
+                    Kalori Takibi
+                </li>
+            </a>
+<a href="besinler.html">
+    <li>
+        <i class="fa-solid fa-apple-whole"></i>
+        Besinler
+    </li>
+</a>
+            <a href="raporlar.html">
+                <li>
+                    <i class="fa-solid fa-chart-line"></i>
+                    Raporlar
+                </li>
+            </a>
+
+            <a href="profil.html">
+                <li>
+                    <i class="fa-solid fa-user"></i>
+                    Profil
+                </li>
+            </a>
+ 
+        </ul>
+        <div class="sidebar-bottom">
+
+    <a href="index.html">
+
+        <button>
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Çıkış Yap
+
+        </button>
+
+    </a>
+
+</div>
+
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+
+    <div class="topbar-left">
+
+        <h1>Öğün Planı 🍽</h1>
+        <p>Bugünkü öğünlerini takip et.</p>
+
+    </div>
+
+    <button class="add-meal-btn" onclick="ogunFormunuAc()">
+        + Öğün Ekle
+    </button>
+
+</div>
+
+    <!-- OGUN KARTLARI -->
+
+    <div class="meal-container">
+
+        <!-- KAHVALTI -->
+
+        <div class="meal-card">
+
+            <div class="meal-header">
+
+                <h2>Kahvaltı</h2>
+
+                <span>08:30</span>
+
+            </div>
+
+           <ul id="kahvalti-listesi"></ul>
+
+            <h3 id="kahvalti-kcal">0 kcal</h3>
+
+        </div>
+
+        <!-- OGLE -->
+
+        <div class="meal-card">
+
+            <div class="meal-header">
+
+                <h2>Öğle Yemeği</h2>
+
+                <span>13:00</span>
+
+            </div>
+
+            <ul id="ogle-listesi"></ul>
+
+            <h3 id="ogle-kcal">0 kcal</h3>
+
+        </div>
+
+        <!-- AKSAM -->
+
+        <div class="meal-card">
+
+            <div class="meal-header">
+
+                <h2>Akşam Yemeği</h2>
+
+                <span>19:00</span>
+
+            </div>
+
+            <ul id="aksam-listesi"></ul>
+
+            <h3 id="aksam-kcal">0 kcal</h3>
+
+        </div>
+
+        <div class="meal-card">
+
+    <div class="meal-header">
+        <h2>Ara Öğün</h2>
+        <span>16:00</span>
+    </div>
+
+    <ul id="ara-listesi"></ul>
+
+    <h3 id="ara-toplam">0 kcal</h3>
+
+</div>
+
+    </div>
+
+    <!-- MODAL -->
+
+    <div class="meal-modal" id="mealForm">
+
+        <h2>Yeni Öğün Ekle</h2>
+
+        <div class="meal-form">
+
+            <select id="besinSec"></select>
+
+<select id="ogunTuru">
+
+    <option>Kahvaltı</option>
+    <option>Öğle Yemeği</option>
+    <option>Akşam Yemeği</option>
+    <option>Ara Öğün</option>
+
+</select>
+
+<input
+type="number"
+min="0"
+placeholder="Kalori"
+id="kaloriInput">
+
+<button>
+    Kaydet
+</button>
+
+
+<script>
+
+const kaydetBtn =
+document.querySelector(".meal-form button");
+
+kaydetBtn.addEventListener(
+"click",
+async function(){
+
+    const besinAdi =
+document.getElementById(
+    "besinSec"
+).value;
+
+    const kalori =
+    document.querySelector(
+        'input[type="number"]'
+    ).value;
+
+    const ogunTuru =
+document.getElementById(
+    "ogunTuru"
+).value;
+
+    const response = await fetch(
+
+        "http://localhost:3000/ogun-ekle",
+
+        {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type":
+                "application/json"
+
+            },
+
+            body: JSON.stringify({
+
+                besinAdi,
+                kalori,
+                ogunTuru,
+                kullaniciId:
+localStorage.getItem(
+    "kullaniciId"
+)
+
+            })
+
+        }
+
+    );
+
+    const data =
+    await response.json();
+
+    if(data.success){
+
+    localStorage.setItem(
+
+    "tumOguler_" +
+
+    localStorage.getItem(
+        "kullaniciId"
+    ),
+
+    JSON.stringify(data)
+
+);
+
+    alert("Öğün eklendi 😎");
+
+    ogunleriGetir();
+
+}
+
+    else{
+
+        alert("Hata oluştu");
+
+    }
+
+});
+
+async function ogunleriGetir(){
+
+    const response =
+    await fetch(
+        "http://localhost:3000/ogunler/" +
+
+localStorage.getItem(
+    "kullaniciId"
+)
+    );
+
+    const data =
+    await response.json();
+
+    localStorage.setItem(
+
+    "tumOguler_" +
+
+    localStorage.getItem(
+        "kullaniciId"
+    ),
+
+    JSON.stringify(data)
+
+);
+
+    const kahvaltiListe =
+document.getElementById("kahvalti-listesi");
+
+const ogleListe =
+document.getElementById("ogle-listesi");
+
+const aksamListe =
+document.getElementById("aksam-listesi");
+
+const araListe =
+document.getElementById("ara-listesi");
+
+kahvaltiListe.innerHTML = "";
+ogleListe.innerHTML = "";
+aksamListe.innerHTML = "";
+araListe.innerHTML = "";
+
+let kahvaltiToplam = 0;
+let ogleToplam = 0;
+let aksamToplam = 0;
+let araToplam = 0;
+
+data.forEach(ogun => {
+
+    if(
+        ogun.ogun_turu ===
+        "Kahvaltı"
+    ){
+
+        kahvaltiToplam += ogun.kalori;
+
+kahvaltiListe.innerHTML += `
+
+            <li>
+            🍽 ${ogun.besin_adi}
+            </li>
+
+        `;
+
+    }
+
+    else if(
+        ogun.ogun_turu ===
+        "Öğle Yemeği"
+    ){
+
+        ogleToplam += ogun.kalori;
+
+ogleListe.innerHTML += `
+
+            <li>
+            🍽 ${ogun.besin_adi}
+            </li>
+
+        `;
+
+    }
+
+    else if(
+        ogun.ogun_turu ===
+        "Akşam Yemeği"
+    ){
+
+        aksamToplam += ogun.kalori;
+
+aksamListe.innerHTML += `
+
+            <li>🍽 ${ogun.besin_adi}</li>`;
+
+    }
+    else if(ogun.ogun_turu === "Ara Öğün"){
+
+    araListe.innerHTML +=`
+    <li>🍽 ${ogun.besin_adi}</li>`;
+
+    araToplam += ogun.kalori;
+    console.log(araToplam);
+
+}
+
+});
+
+document.getElementById(
+"kahvalti-kcal"
+).innerText =
+kahvaltiToplam + " kcal";
+
+document.getElementById(
+"ogle-kcal"
+).innerText =
+ogleToplam + " kcal";
+
+document.getElementById(
+"aksam-kcal"
+).innerText =
+aksamToplam + " kcal";
+
+document.getElementById(
+"ara-toplam"
+).innerText =
+`${araToplam} kcal`;
+
+}
+
+ogunleriGetir();
+
+async function besinleriGetir() {
+
+    const response = await fetch("http://localhost:3000/besinler");
+
+    const data = await response.json();
+
+    const select = document.getElementById("besinSec");
+
+    data.forEach(besin => {
+
+    select.innerHTML += `
+
+    <option 
+        value="${besin.besin_adi}"
+        data-kalori="${besin.kalori_100g}"
+    >
+        ${besin.besin_adi} - ${besin.kalori_100g} kcal
+    </option>
+
+    `;
+
+});
+
+}
+
+besinleriGetir();
+
+const besinSec =
+document.getElementById("besinSec");
+
+const kaloriInput =
+document.getElementById("kaloriInput");
+
+besinSec.addEventListener(
+"change",
+function(){
+
+    const secilenOption =
+    besinSec.options[
+        besinSec.selectedIndex
+    ];
+
+    kaloriInput.value =
+    secilenOption.dataset.kalori;
+
+});
+
+
+function ogunFormunuAc() {
+
+    document.querySelector(".meal-form")
+    .scrollIntoView({
+
+        behavior: "smooth"
+
+    });
+
+}
+
+function ogunFormunuAc(){
+
+    const form = document.getElementById("mealForm");
+
+    if(form.style.display === "block"){
+
+        form.style.display = "none";
+
+    }
+
+    else{
+
+        form.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

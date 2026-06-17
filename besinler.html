@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FitH Besinler</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h2>FitH</h2>
+
+        </div>
+
+        <ul>
+
+            <a href="dashboard.html">
+                <li>
+                    <i class="fa-solid fa-house"></i>
+                    Ana Sayfa
+                </li>
+            </a>
+
+            <a href="ogunler.html">
+                <li>
+                    <i class="fa-solid fa-utensils"></i>
+                    Öğünler
+                </li>
+            </a>
+
+            <a href="su.html">
+                <li>
+                    <i class="fa-solid fa-glass-water"></i>
+                    Su Takibi
+                </li>
+            </a>
+
+            <a href="kalori.html">
+                <li>
+                    <i class="fa-solid fa-fire"></i>
+                    Kalori Takibi
+                </li>
+            </a>
+   <a href="besinler.html">
+                <li class="active">
+                    <i class="fa-solid fa-apple-whole"></i>
+                    Besinler
+                </li>
+            </a>
+
+            <a href="raporlar.html">
+                <li>
+                    <i class="fa-solid fa-chart-line"></i>
+                    Raporlar
+                </li>
+            </a>
+
+            <a href="profil.html">
+                <li>
+                    <i class="fa-solid fa-user"></i>
+                    Profil
+                </li>
+            </a>
+
+          <div class="sidebar-bottom">
+
+        <a href="index.html">
+
+            <button>
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Çıkış Yap
+
+            </button>
+
+        </a>
+
+    </div>
+        </ul>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Besin Veritabanı 🥗</h1>
+                <p>Besin değerlerini görüntüle.</p>
+            </div>
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <div class="food-search">
+
+            <input
+type="text"
+id="aramaKutusu"
+placeholder="Besin ara..."
+onkeyup="besinleriGetir()">
+
+            <select
+id="kategoriSec"
+onchange="besinleriGetir()">
+                <option>Tüm Kategoriler</option>
+                <option>Protein</option>
+                <option>Karbonhidrat</option>
+                <option>Sebze</option>
+                <option>Meyve</option>
+            </select>
+
+        </div>
+
+        <!-- FOOD TABLE -->
+
+        <div class="food-table">
+
+            <div class="food-row food-header-row">
+
+                <span>Besin</span>
+                <span>Kategori</span>
+                <span>Kalori</span>
+                <span>Protein</span>
+
+            </div>
+
+            
+                <div id="besin-listesi"></div>
+            
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+async function besinleriGetir(){
+
+    const response =
+    await fetch(
+        "http://localhost:3000/besinler"
+    );
+
+    const besinler =
+    await response.json();
+
+    const liste =
+    document.getElementById(
+        "besin-listesi"
+    );
+
+    const arama =
+    document.getElementById(
+        "aramaKutusu"
+    ).value.toLowerCase();
+
+    const kategori =
+    document.getElementById(
+        "kategoriSec"
+    ).value;
+
+    liste.innerHTML = "";
+
+    besinler.forEach(besin => {
+
+        let kategoriAdi = "";
+
+        if(besin.besin_kategori_id == 1){
+
+            kategoriAdi = "Protein";
+
+        }
+
+        else if(besin.besin_kategori_id == 2){
+
+            kategoriAdi = "Karbonhidrat";
+
+        }
+
+        else if(besin.besin_kategori_id == 3){
+
+            kategoriAdi = "Sebze";
+
+        }
+
+        else if(besin.besin_kategori_id == 4){
+
+            kategoriAdi = "Meyve";
+
+        }
+
+        const aramaUyuyor =
+
+        besin.besin_adi
+        .toLowerCase()
+        .includes(arama);
+
+        const kategoriUyuyor =
+
+        kategori ===
+        "Tüm Kategoriler"
+
+        ||
+
+        kategoriAdi === kategori;
+
+        if(aramaUyuyor && kategoriUyuyor){
+
+            liste.innerHTML += `
+
+            <div class="food-row">
+
+                <span>${besin.besin_adi}</span>
+
+                <span>${kategoriAdi}</span>
+
+                <span>${besin.kalori_100g} kcal</span>
+
+                <span>${besin.protein_100g}g</span>
+
+            </div>
+
+            `;
+
+        }
+
+    });
+
+}
+
+besinleriGetir();
+
+</script>
+
+</body>
+
+</html>

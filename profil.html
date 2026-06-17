@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FitH Profil</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h2>FitH</h2>
+
+        </div>
+
+        <ul>
+
+            <a href="dashboard.html">
+                <li>
+                    <i class="fa-solid fa-house"></i>
+                    Ana Sayfa
+                </li>
+            </a>
+
+            <a href="ogunler.html">
+                <li>
+                    <i class="fa-solid fa-utensils"></i>
+                    Öğünler
+                </li>
+            </a>
+
+            <a href="su.html">
+                <li>
+                    <i class="fa-solid fa-glass-water"></i>
+                    Su Takibi
+                </li>
+            </a>
+
+            <a href="kalori.html">
+                <li>
+                    <i class="fa-solid fa-fire"></i>
+                    Kalori Takibi
+                </li>
+            </a>
+<a href="besinler.html">
+    <li>
+        <i class="fa-solid fa-apple-whole"></i>
+        Besinler
+    </li>
+</a>
+            <a href="raporlar.html">
+                <li>
+                    <i class="fa-solid fa-chart-line"></i>
+                    Raporlar
+                </li>
+            </a>
+
+            <a href="profil.html">
+                <li class="active">
+                    <i class="fa-solid fa-user"></i>
+                    Profil
+                </li>
+            </a>
+ <div class="sidebar-bottom">
+
+        <a href="index.html">
+
+            <button>
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Çıkış Yap
+
+            </button>
+
+        </a>
+
+    </div>
+        </ul>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Profil 👤</h1>
+                <p>Kişisel bilgilerini yönet.</p>
+            </div>
+          
+        </div>
+
+        <!-- PROFILE -->
+
+
+            
+<div class="profile-photo-edit">
+
+    <label for="uploadPP">
+
+        <img id="profileImage"
+        src="https://api.dicebear.com/7.x/adventurer/svg?seed=Hacer">
+
+    </label>
+
+    <input type="file" id="uploadPP">
+
+</div>
+            <div class="info-card">
+
+    <div class="profile-input">
+
+        <label>Ad Soyad</label>
+<input type="text" id="adsoyad" placeholder="Adınızı giriniz">
+
+    </div>
+
+    <div class="profile-input">
+
+        <label>Yaş</label>
+        <input type="number" placeholder="Yaş">
+
+    </div>
+
+    <div class="profile-input">
+
+        <label>Boy (cm)</label>
+        <input type="number" id="boy" placeholder="Boy">
+
+    </div>
+
+    <div class="profile-input">
+
+        <label>Kilo (kg)</label>
+<input type="number" id="kilo" placeholder="Kilo">
+
+    </div>
+
+    <div class="profile-input">
+
+        <label>Hedef Kilo</label>
+<input type="number" id="hedef-kilo" placeholder="Hedef kilo">
+
+    </div>
+
+    <div class="profile-input">
+
+        <label>Hedef Kalori</label>
+<input type="number" id="hedef-kalori" placeholder="Hedef kalori">
+
+    </div>
+
+    <div class="profile-input full-width">
+
+        <label>Sağlık Durumu</label>
+
+        <textarea placeholder="Sağlık bilgilerinizi giriniz"></textarea>
+
+    </div>
+
+    <button class="save-btn" onclick="profiliKaydet()">Bilgileri Güncelle</button>
+
+</div>
+<script>
+
+document
+.getElementById("uploadPP")
+.addEventListener("change", function(){
+
+    const file = this.files[0];
+
+    if(file){
+
+        const reader = new FileReader();
+
+        reader.onload = function(e){
+
+            localStorage.setItem(
+                "profileImage",
+                e.target.result
+            );
+
+            alert("Profil fotoğrafı güncellendi!");
+
+        }
+
+        reader.readAsDataURL(file);
+
+    }
+
+});
+
+</script>
+
+<script>
+
+window.onload = function(){
+
+    /* FOTO */
+
+    const savedImage =
+    localStorage.getItem("profileImage");
+
+    if(savedImage){
+
+        document.getElementById("profileImage").src =
+        savedImage;
+
+    }
+
+    /* INPUTLAR */
+
+    
+
+    document.getElementById("kilo").value =
+    localStorage.getItem("kilo") || "";
+
+    document.getElementById("boy").value =
+    localStorage.getItem("boy") || "";
+
+    document.getElementById("hedef-kilo").value =
+
+localStorage.getItem(
+
+    "hedefKilo_" +
+    localStorage.getItem(
+        "kullaniciId"
+    )
+
+) || "";
+
+    document.getElementById("hedef-kalori").value =
+
+localStorage.getItem(
+
+    "hedefKalori_" +
+    localStorage.getItem(
+        "kullaniciId"
+    )
+
+) || "";
+
+}
+
+</script>
+<script>
+
+/* FOTO YUKLEME */
+
+document
+.getElementById("uploadPP")
+.addEventListener("change", function(){
+
+    const file = this.files[0];
+
+    if(file){
+
+        const reader = new FileReader();
+
+        reader.onload = function(e){
+
+            localStorage.setItem(
+                "profileImage",
+                e.target.result
+            );
+
+            document.getElementById(
+                "profileImage"
+            ).src = e.target.result;
+
+        }
+
+        reader.readAsDataURL(file);
+
+    }
+
+});
+
+</script>
+
+<script>
+
+function profiliKaydet(){
+
+    const kullaniciId =
+localStorage.getItem(
+    "kullaniciId"
+);
+
+    const adSoyad =
+    document.getElementById("adsoyad").value;
+
+    const kilo =
+    document.getElementById("kilo").value;
+
+    const boy =
+document.getElementById("boy").value;
+
+    const hedefKilo =
+    document.getElementById("hedef-kilo").value;
+
+    const hedefKalori =
+    document.getElementById("hedef-kalori").value;
+
+    
+
+    localStorage.setItem(
+        "kilo",
+        kilo
+    );
+
+    localStorage.setItem(
+    "boy",
+    boy
+);
+
+    localStorage.setItem(
+
+    "hedefKilo_" +
+    kullaniciId,
+
+    hedefKilo
+
+);
+
+   localStorage.setItem(
+
+    "hedefKalori_" +
+    kullaniciId,
+
+    hedefKalori
+
+);
+
+    alert("Profil güncellendi 😎");
+
+}
+
+</script>
+
+</body>
+
+</html>

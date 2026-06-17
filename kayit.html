@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FitH Kayıt Ol</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SOL TARAF -->
+
+    <div class="left-side">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h1>FitH</h1>
+
+        </div>
+
+        <div class="text-content">
+
+            <h2>
+                Sağlıklı yaşam <br>
+                seninle başlar.
+            </h2>
+
+            <p>
+                Hedeflerini belirle,
+                gelişimini takip et.
+            </p>
+
+        </div>
+<div class="feature-list">
+
+    <div class="feature-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>Kalori Takibi</span>
+    </div>
+
+    <div class="feature-item">
+        <i class="fa-solid fa-glass-water"></i>
+        <span>Su Kontrolü</span>
+    </div>
+
+    <div class="feature-item">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <span>Sağlık Analizi</span>
+    </div>
+
+</div>
+
+    </div>
+
+    <!-- SAĞ TARAF -->
+
+    <div class="right-side">
+
+        <div class="login-card register-card">
+
+            <h2>Kayıt Ol ✨</h2>
+
+            <form id="registerForm" onsubmit="return false;">
+
+                <!-- AD SOYAD -->
+
+                <div class="input-box">
+
+                    <i class="fa-regular fa-user"></i>
+
+                    <input 
+                    type="text"
+                    id="fullname"
+                    placeholder="Ad Soyad">
+
+                </div>
+
+                <!-- TC -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-id-card"></i>
+
+                    <input 
+                    type="text"
+                    id="tc"
+                    maxlength="11"
+                    placeholder="TC Kimlik No">
+
+                </div>
+
+                <!-- DOGUM -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-cake-candles"></i>
+
+                    <input 
+                    type="date"
+                    id="birth">
+
+                </div>
+
+                <!-- BOY -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-ruler-vertical"></i>
+
+                    <input 
+                    type="number"
+                    id="height"
+                    placeholder="Boy (cm)">
+
+                </div>
+
+                <!-- KILO -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-weight-scale"></i>
+
+                    <input 
+                    type="number"
+                    id="weight"
+                    placeholder="Kilo (kg)">
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="input-box">
+
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <input 
+                    type="email"
+                    id="email"
+                    placeholder="E-posta">
+
+                </div>
+
+                <!-- SIFRE -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input 
+                    type="password"
+                    id="password"
+                    placeholder="Şifre">
+
+                </div>
+
+                <!-- ROL -->
+
+                <div class="input-box">
+
+                    <i class="fa-regular fa-user"></i>
+
+                    <select id="role">
+
+                        <option value="">Rol Seçiniz</option>
+
+<option value="Kullanıcı">
+Kullanıcı
+</option>
+
+<option value="Diyetisyen">
+Diyetisyen
+</option>
+
+<option value="Yönetici">
+Yönetici
+</option>
+
+                    </select>
+
+                </div>
+
+                <!-- BUTTON -->
+
+                <button 
+                type="button"
+                id="registerBtn">
+
+                    Kayıt Ol
+
+                </button>
+
+                <!-- LOGIN -->
+
+                <p class="register-text">
+
+                    Zaten hesabın var mı?
+
+                    <a href="index.html">
+                        Giriş Yap
+                    </a>
+
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+async function showToast(message){
+
+    const toast =
+    document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 2500);
+
+}
+
+document
+.getElementById("registerBtn")
+.addEventListener("click", async function(){
+
+    const fullname =
+    document.getElementById("fullname").value.trim();
+
+    const tc =
+    document.getElementById("tc").value.trim();
+
+    const birth =
+    document.getElementById("birth").value;
+
+    const dogumTarihi =
+new Date(birth);
+
+const bugun =
+new Date();
+
+let yas =
+bugun.getFullYear() -
+dogumTarihi.getFullYear();
+
+const ayFarki =
+bugun.getMonth() -
+dogumTarihi.getMonth();
+
+if(
+    ayFarki < 0 ||
+    (
+        ayFarki === 0 &&
+        bugun.getDate() <
+        dogumTarihi.getDate()
+    )
+){
+    yas--;
+}
+
+if(yas < 12){
+
+    showToast(
+        "12 yaşından küçükler kayıt olamaz 😭"
+    );
+
+    return;
+}
+
+    const height =
+    document.getElementById("height").value;
+
+    const weight =
+    document.getElementById("weight").value;
+
+    const email =
+    document.getElementById("email").value.trim();
+
+    const password =
+    document.getElementById("password").value;
+
+    const role =
+    document.getElementById("role").value;
+
+
+
+    /* BOS ALAN */
+
+    if(
+        fullname === "" ||
+        tc === "" ||
+        birth === "" ||
+        height === "" ||
+        weight === "" ||
+        email === "" ||
+        password === ""
+    ){
+
+        showToast("Lütfen tüm alanları doldur 😭");
+        return;
+
+    }
+
+
+
+    /* AD SOYAD */
+
+    if(/\d/.test(fullname)){
+
+        showToast("Ad soyad sayı içeremez");
+        return;
+
+    }
+
+
+
+    /* TC */
+
+    if(tc.length !== 11 || isNaN(tc)){
+
+        showToast("TC kimlik numarası 11 haneli olmalı");
+        return;
+
+    }
+
+
+
+    /* SIFRE */
+
+    if(password.length < 6){
+
+        showToast("Şifre en az 6 karakter olmalı");
+        return;
+
+    }
+
+
+
+    /* EMAIL */
+
+    if(!email.includes("@")){
+
+        showToast("Geçerli email gir");
+        return;
+
+    }
+
+
+
+    /* ROL */
+
+    if(role === ""){
+
+        showToast("Rol seçiniz");
+        return;
+
+    }
+
+
+
+    try{
+
+        const adSoyad =
+        fullname.split(" ");
+
+        const ad =
+        adSoyad[0];
+
+        const soyad =
+        adSoyad.slice(1).join(" ");
+
+
+
+        const response = await fetch(
+
+            "http://localhost:3000/register",
+
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type":
+                    "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    ad,
+                    soyad,
+                    email,
+                    sifre: password,
+                    yas:yas,
+                    boy: height,
+                    kilo: weight,
+                    rol: role
+
+                })
+
+            }
+
+        );
+
+
+
+        const data =
+        await response.json();
+
+
+
+        if(data.success){
+
+            showToast("Kayıt başarılı 😎");
+
+            setTimeout(() => {
+
+                window.location.href =
+                "index.html";
+
+            }, 1500);
+
+        }
+
+        else{
+
+            showToast("Kayıt başarısız 😭");
+
+        }
+
+    }
+
+    catch(err){
+
+        console.log(err);
+
+        showToast("Sunucu bağlantı hatası");
+
+    }
+
+});
+
+</script>
+
+
+
+<div id="toast"></div>
+</body>
+
+</html>

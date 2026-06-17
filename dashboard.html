@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FitH Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h2>FitH</h2>
+
+        </div>
+
+        <ul>
+
+            <a href="dashboard.html">
+                <li class="active">
+                    <i class="fa-solid fa-house"></i>
+                    Ana Sayfa
+                </li>
+            </a>
+
+            <a href="ogunler.html">
+                <li>
+                    <i class="fa-solid fa-utensils"></i>
+                    Öğünler
+                </li>
+            </a>
+
+            <a href="su.html">
+                <li>
+                    <i class="fa-solid fa-glass-water"></i>
+                    Su Takibi
+                </li>
+            </a>
+
+            <a href="kalori.html">
+                <li>
+                    <i class="fa-solid fa-fire"></i>
+                    Kalori Takibi
+                </li>
+            </a>
+
+            <a href="besinler.html">
+                <li>
+                    <i class="fa-solid fa-apple-whole"></i>
+                    Besinler
+                </li>
+            </a>
+
+            <a href="raporlar.html">
+                <li>
+                    <i class="fa-solid fa-chart-line"></i>
+                    Raporlar
+                </li>
+            </a>
+
+            <a href="profil.html">
+                <li>
+                    <i class="fa-solid fa-user"></i>
+                    Profil
+                </li>
+            </a>
+ <div class="sidebar-bottom">
+
+        <a href="index.html">
+
+            <button>
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Çıkış Yap
+
+            </button>
+
+        </a>
+
+    </div>
+        </ul>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <!-- SOL -->
+
+            <div class="welcome-area">
+
+                <h1>Hoş Geldin 👋</h1>
+                <p>Bugünkü sağlık verilerini kontrol et.</p>
+
+            </div>
+
+            <!-- KARTLAR -->
+
+            <div class="dashboard-cards">
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+
+                    <h2 class="kaloriDegeri">1240</h2>
+                    <p>Hedef Kalori</p>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-glass-water"></i>
+                    </div>
+
+                    <h2>2.1L</h2>
+                    <p>Su Tüketimi</p>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-weight-scale"></i>
+                    </div>
+
+                    <h2 class="hedefKiloDegeri">58 KG</h2>
+                    <p>Hedef Kilo</p>
+
+                </div>
+
+            </div>
+
+            <!-- SAĞ -->
+
+            <div class="top-right-area">
+
+                <!-- NOTIFICATION -->
+
+                <div class="notification-box" id="notificationBox">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="notification-count" id="notificationCount">
+                        0
+                    </span>
+
+                    <div class="notification-dropdown" id="notificationDropdown">
+                    </div>
+
+                </div>
+
+                <!-- PROFILE -->
+
+                <div class="profile-wrapper">
+
+                    <div class="profile-trigger">
+
+                        <img id="profileImage"
+                        src="https://api.dicebear.com/7.x/adventurer/svg?seed=Hacer">
+
+                        <div class="profile-text">
+    <h4 id="username"></h4>
+    <span>Kullanıcı</span>
+</div>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </div>
+
+                    <!-- DROPDOWN -->
+
+                    <div class="profile-dropdown">
+
+                        <a href="profil.html">
+                            <i class="fa-solid fa-user"></i>
+                            Profil
+                        </a>
+
+                       <a href="ayarlar.html" class="settings-link">
+
+    <i class="fa-solid fa-gear"></i>
+
+    Ayarlar
+
+</a>
+
+                        <a href="index.html">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Çıkış
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- DAILY PLAN -->
+
+        <div class="daily-plan">
+
+            <div class="daily-header">
+
+                <h2>Günlük Plan 📅</h2>
+
+                <span>20 Mayıs</span>
+                
+
+            </div>
+
+            
+<div id="gunluk-planlar"></div>
+                
+<!-- DIYETISYEN MESAJLARI -->
+
+<div class="mesaj-kutusu" id="mesajKutusu">
+
+    <div class="mesaj-header">
+
+        <h3>
+            <i class="fa-solid fa-comment-medical"></i>
+            Diyetisyenden Gelen Mesaj
+        </h3>
+
+    </div>
+
+    <div class="mesaj-icerik" id="mesajIcerik">
+
+        Henüz yeni mesaj yok.
+
+    </div>
+
+</div>
+
+<div class="cevap-alani">
+
+    <textarea
+    id="cevapInput"
+    placeholder="Diyetisyenine mesaj yaz..."></textarea>
+
+    <button onclick="cevapGonder()">
+
+        Mesaj Gönder
+
+    </button>
+
+</div>
+
+<div class="plan-box">
+
+    <h3>
+        🥗 Diyetisyenden Gelen Plan
+    </h3>
+
+    <div id="kullaniciPlani">
+
+        Plan bulunamadı.
+
+    </div>
+
+</div>
+           
+            
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PROFILE IMAGE -->
+
+<script>
+
+window.onload = function(){
+
+    const savedImage =
+    localStorage.getItem("profileImage");
+
+    if(savedImage){
+
+        document.getElementById(
+            "profileImage"
+        ).src = savedImage;
+
+    }
+
+    planiGetir();
+
+}
+
+</script>
+
+<!-- NOTIFICATIONS -->
+
+<script>
+
+const mesajData =
+JSON.parse(
+    localStorage.getItem(
+        "diyetisyenMesaji_" + localStorage.getItem("kullaniciId")
+    )
+);
+
+let notifications = [];
+
+if(mesajData){
+
+    notifications.push(
+
+        "💬 Diyetisyenden yeni mesaj geldi"
+
+    );
+
+}
+
+notifications.push(
+    "💧 Günlük su hedefini tamamla"
+);
+
+const notificationCount =
+document.getElementById("notificationCount");
+
+const notificationDropdown =
+document.getElementById("notificationDropdown");
+
+function renderNotifications(){
+
+    notificationDropdown.innerHTML = "";
+
+    notifications.forEach(item => {
+
+    notificationDropdown.innerHTML += `
+
+        <div class="notification-item"
+        onclick="mesajiAc('${item}')">
+
+            ${item}
+
+        </div>
+
+    `;
+
+});
+
+    notificationCount.textContent =
+    notifications.length;
+
+}
+
+renderNotifications();
+
+</script>
+
+<!-- TOGGLE -->
+
+<script>
+
+const notificationBox =
+document.getElementById("notificationBox");
+
+notificationBox.addEventListener("click", function(e){
+
+    e.stopPropagation();
+
+    notificationDropdown.classList.toggle("active");
+
+});
+
+document.addEventListener("click", function(){
+
+    notificationDropdown.classList.remove("active");
+
+});
+
+</script>
+
+<script>
+
+const kullaniciAdi =
+localStorage.getItem("kullaniciAdi");
+
+if(kullaniciAdi){
+
+    document
+    .getElementById("username")
+    .innerText = kullaniciAdi;
+
+}
+
+</script>
+
+<script>
+
+const kullaniciId =
+localStorage.getItem(
+    "kullaniciId"
+);
+
+const veriler =
+JSON.parse(
+
+    localStorage.getItem(
+
+        "tumOguler_" +
+        kullaniciId
+
+    )
+
+);
+
+const planAlani =
+document.getElementById(
+"gunluk-planlar"
+);
+
+const gruplar = {
+
+    "Kahvaltı": {
+        saat: "08:30",
+        besinler: [],
+        toplam: 0
+    },
+
+    "Öğle Yemeği": {
+        saat: "13:00",
+        besinler: [],
+        toplam: 0
+    },
+
+    "Ara Öğün": {
+        saat: "16:00",
+        besinler: [],
+        toplam: 0
+    },
+
+    "Akşam Yemeği": {
+        saat: "19:00",
+        besinler: [],
+        toplam: 0
+    }
+
+};
+
+if(!veriler){
+
+    console.log("Öğün verisi yok");
+
+}
+
+else{
+
+veriler.forEach(ogun => {
+
+    gruplar[
+        ogun.ogun_turu
+    ].besinler.push(
+        ogun.besin_adi
+    );
+
+    gruplar[
+        ogun.ogun_turu
+    ].toplam += ogun.kalori;
+
+});
+
+for(let tur in gruplar){
+
+    const grup = gruplar[tur];
+
+    if(grup.besinler.length > 0){
+
+        planAlani.innerHTML += `
+
+        <div class="plan-item">
+
+            <div class="plan-time">
+                ${grup.saat}
+            </div>
+
+            <div class="plan-info">
+
+                <h4>
+                    ${tur}
+                </h4>
+
+                <p>
+                    ${grup.besinler.join(", ")}
+                    -
+                    ${grup.toplam} kcal
+                </p>
+
+            </div>
+
+        </div>
+
+        `;
+
+    }
+
+}
+}
+
+</script>
+
+<script>
+
+
+
+const hedefKalori =
+
+localStorage.getItem(
+
+    "hedefKalori_" +
+    kullaniciId
+
+);
+
+const hedefKilo =
+
+localStorage.getItem(
+
+    "hedefKilo_" +
+    kullaniciId
+
+);
+
+if(hedefKalori){
+
+    document.querySelector(
+        ".kaloriDegeri"
+    ).innerText = hedefKalori;
+
+}
+
+if(hedefKilo){
+
+    document.querySelector(
+        ".hedefKiloDegeri"
+    ).innerText =
+    hedefKilo + " KG";
+
+}
+
+</script>
+
+<script>
+
+function mesajiAc(mesaj){
+
+    const mesajKutusu =
+    document.getElementById(
+        "mesajKutusu"
+    );
+
+    const mesajIcerik =
+    document.getElementById(
+        "mesajIcerik"
+    );
+
+    const mesajData =
+    JSON.parse(
+        localStorage.getItem(
+            "diyetisyenMesaji_" + localStorage.getItem("kullaniciId")
+        )
+    );
+
+    mesajKutusu.style.display =
+    "block";
+
+    mesajIcerik.innerHTML = `
+
+        <div class="gelen-mesaj">
+
+            <b>
+                ${mesajData.kisi}
+            </b>
+
+            <br><br>
+
+            ${mesajData.mesaj}
+
+        </div>
+
+    `;
+
+}
+
+</script>
+
+<script>
+
+async function planiGetir(){
+
+    const kullaniciId =
+localStorage.getItem("kullaniciId");
+
+    const response = await fetch(
+
+        `http://localhost:3000/kullanici-plan/${kullaniciId}`
+
+    );
+
+    const data = await response.json();
+
+    if(data){
+
+        document.getElementById(
+            "kullaniciPlani"
+        ).innerHTML = `
+
+            <b>Plan Türü:</b>
+            ${data.plan_turu}
+
+            <br><br>
+
+            ${data.plan_detayi.replace(/\n/g,"<br>")}
+
+        `;
+
+    }
+
+}
+
+
+
+</script>
+
+<script>
+
+function cevapGonder(){
+
+    const mesaj =
+    document.getElementById(
+        "cevapInput"
+    ).value;
+
+    if(mesaj.trim() == "") return;
+
+    const kullaniciId =
+    localStorage.getItem(
+        "kullaniciId"
+    );
+
+    const kullaniciAdi =
+    localStorage.getItem(
+        "kullaniciAdi"
+    );
+
+    localStorage.setItem(
+
+        "kullanicidanMesaj_" +
+        kullaniciId,
+
+        JSON.stringify({
+
+            kisi: kullaniciAdi,
+
+            mesaj: mesaj
+
+        })
+
+    );
+
+    alert("Mesaj gönderildi 😎");
+
+    document.getElementById(
+        "cevapInput"
+    ).value = "";
+
+}
+
+</script>
+
+</body>
+
+</html>

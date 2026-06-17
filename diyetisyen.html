@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitH Diyetisyen Paneli</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+<div class="sidebar">
+
+    <!-- LOGO -->
+
+    <div class="sidebar-logo">
+
+        <i class="fa-solid fa-heart-pulse"></i>
+
+        <h2>FitH</h2>
+
+    </div>
+
+    <!-- MENU -->
+
+    <ul>
+
+        <a href="diyetisyen.html">
+
+            <li class="active">
+
+                <i class="fa-solid fa-house"></i>
+
+                Ana Sayfa
+
+            </li>
+
+        </a>
+
+        
+
+            <a href="danisanlar.html">
+
+    <li>
+
+        <i class="fa-solid fa-users"></i>
+
+        Danışanlarım
+
+    </li>
+
+</a>
+
+        <a href="planlar.html">
+
+            <li>
+
+                <i class="fa-solid fa-utensils"></i>
+
+                Planlar
+
+            </li>
+
+        </a>
+<a href="mesajlar.html">
+
+    <li>
+
+        <i class="fa-solid fa-message"></i>
+
+        Mesajlar
+
+    </li>
+
+</a>
+        <a href="profil2.html">
+
+            <li>
+
+                <i class="fa-solid fa-user"></i>
+
+                Profilim
+
+            </li>
+
+        </a>
+ <div class="sidebar-bottom">
+
+      
+    </div>
+    </ul>
+
+    <!-- BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <a href="index.html">
+
+            <button>
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Çıkış Yap
+
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+<div class="dietitian-layout">
+
+    <!-- SOL -->
+
+    <div class="left-panel">
+
+        <h1>Diyetisyen Paneli 🩺</h1>
+
+        <p>Danışanlarını yönet ve plan oluştur.</p>
+<div class="live-date">
+
+    <i class="fa-regular fa-clock"></i>
+
+    <span id="liveClock"></span>
+
+</div>
+        <!-- ISTATISTIK -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h2 id="toplamDanisan">0</h2>
+                <span>Toplam Danışan</span>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="aktifPlanSayisi">0</h2>
+                <span>Aktif Plan</span>
+            </div>
+
+            
+
+            <div class="stat-card">
+                <h2 id="mesajSayisi">0</h2>
+                <span>Yeni Mesaj</span>
+            </div>
+
+        </div>
+        <div class="dashboard-grid">
+
+    <!-- RANDEVULAR -->
+
+    <div class="appointments-card">
+
+        <div class="section-header">
+
+            <h2>Yaklaşan Randevular 📅</h2>
+
+            <a href="#">Tümünü Gör</a>
+
+        </div>
+
+        <!-- ITEM -->
+
+        <div class="appointment-item">
+
+            <div class="appointment-time">
+                09:30
+            </div>
+
+            <div class="appointment-info">
+
+                <h3>Hacer Yılmaz</h3>
+
+                <p>Online Görüşme</p>
+
+            </div>
+
+            <span class="appointment-status">
+                20 Mayıs 2026
+            </span>
+
+        </div>
+
+        <!-- ITEM -->
+
+        <div class="appointment-item">
+
+            <div class="appointment-time">
+                14:00
+            </div>
+
+            <div class="appointment-info">
+
+                <h3>Feyza Demir</h3>
+
+                <p>Kontrol Görüşmesi</p>
+
+            </div>
+
+            <span class="appointment-status">
+                    21 Mayıs 2026
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- AKTIVITE -->
+
+    <div class="activity-card">
+
+        <div class="section-header">
+
+            <h2>Son Aktiviteler ⚡</h2>
+
+        </div>
+
+        <div class="activity-item">
+
+            <div class="activity-dot"></div>
+
+            <p>
+                Suat Birtan mesaj gönderdi.
+            </p>
+
+        </div>
+
+        <div class="activity-item">
+
+            <div class="activity-dot"></div>
+
+            <p>
+                Hacer yeni kilo bilgisi ekledi.
+            </p>
+
+        </div>
+
+        <div class="activity-item">
+
+            <div class="activity-dot"></div>
+
+            <p>
+                Yeni diyet planı gönderildi.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- DANISANLAR -->
+
+    </div>
+
+</div>
+<script>
+
+const liveClock =
+document.getElementById("liveClock");
+
+function updateClock(){
+
+    const now = new Date();
+
+    const date =
+    now.toLocaleDateString("tr-TR");
+
+    const time =
+    now.toLocaleTimeString("tr-TR");
+
+    liveClock.innerHTML =
+    date + " • " + time;
+
+}
+
+updateClock();
+
+setInterval(updateClock,1000);
+
+fetch("http://localhost:3000/toplam-danisan/7")
+.then(res => res.json())
+.then(data => {
+
+    document.getElementById("toplamDanisan")
+    .innerText = data.toplam;
+
+});
+
+</script>
+
+<script>
+
+fetch("http://localhost:3000/plan-sayisi/7")
+
+.then(res => res.json())
+
+.then(data => {
+
+    document.getElementById(
+        "aktifPlanSayisi"
+    ).innerText = data.toplamPlan;
+
+});
+
+let toplamMesaj = 0;
+
+for(let i = 1; i <= 20; i++){
+
+    const mesaj = localStorage.getItem(
+
+        "kullanicidanMesaj_" + i
+
+    );
+
+    if(mesaj){
+
+        toplamMesaj++;
+
+    }
+
+}
+
+document.getElementById(
+    "mesajSayisi"
+).innerText = toplamMesaj;
+
+</script>
+</body>
+</html>

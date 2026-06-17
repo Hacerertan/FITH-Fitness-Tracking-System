@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Danışanlarım</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div>
+
+            <div class="sidebar-logo">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+                <h2>FitH</h2>
+
+            </div>
+
+      <ul>
+
+    <li>
+        <a href="diyetisyen.html">
+            <i class="fa-solid fa-house"></i>
+            Ana Sayfa
+        </a>
+    </li>
+
+    <li class="active">
+        <a href="danisanlar.html">
+            <i class="fa-solid fa-users"></i>
+            Danışanlarım
+        </a>
+    </li>
+
+    <li>
+        <a href="planlar.html">
+            <i class="fa-solid fa-utensils"></i>
+            Planlar
+        </a>
+    </li>
+
+    <li>
+        <a href="mesajlar.html">
+            <i class="fa-solid fa-message"></i>
+            Mesajlar
+        </a>
+    </li>
+
+    <li>
+        <a href="profil2.html">
+            <i class="fa-solid fa-user"></i>
+            Profilim
+        </a>
+    </li>
+
+</ul>
+        </div>
+
+        <!-- BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html">
+
+                <button>
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Çıkış Yap
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main-content">
+
+        <div class="clients-page">
+
+            <!-- TOP -->
+
+            <div class="clients-header">
+
+                <div>
+
+                    <h1>Danışanlarım 👥</h1>
+
+                    <p>
+                        Danışanlarını yönet ve takip et.
+                    </p>
+
+                </div>
+
+                <!-- SEARCH -->
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                    type="text"
+                    placeholder="Danışan ara...">
+
+                </div>
+
+            </div>
+
+            <!-- FILTER -->
+
+            <div class="filter-buttons">
+
+                <button class="active-filter">
+                    Tümü
+                </button>
+
+               
+
+            </div>
+
+            <!-- CLIENT GRID -->
+
+            <div class="clients-grid" id="clientsGrid">
+
+</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+fetch("http://localhost:3000/danisanlar/7")
+.then(res => res.json())
+.then(data => {
+
+    const grid =
+    document.getElementById("clientsGrid");
+
+    data.forEach((danisan, index) => {
+
+        grid.innerHTML += `
+
+        <div class="client-card">
+
+            <img src="https://i.pravatar.cc/150?img=${index + 5}">
+
+            <h3>
+                ${danisan.ad}
+                ${danisan.soyad}
+            </h3>
+
+            <p>
+                ${danisan.yas} Yaş
+            </p>
+
+            <div class="progress-area">
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill"></div>
+
+                </div>
+
+                <span>
+                    %${Math.floor(Math.random() * 40) + 50}
+                    Hedef Tamamlandı
+                </span>
+
+            </div>
+
+            <div class="client-buttons">
+
+                <button class="message-btn"
+
+onclick="window.location.href='mesajlar.html'">
+
+    Mesaj
+
+</button>
+
+                <button class="plan-btn"
+
+onclick="window.location.href='planlar.html'">
+
+    Plan Gönder
+
+</button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

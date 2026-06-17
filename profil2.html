@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Profilim | FitH</title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+    href="style.css">
+
+    <!-- ICON -->
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            <h2>FitH</h2>
+
+        </div>
+
+        <ul>
+
+            <a href="diyetisyen.html">
+
+                <li>
+
+                    <i class="fa-solid fa-house"></i>
+                    Ana Sayfa
+
+                </li>
+
+            </a>
+
+            <a href="danisanlar.html">
+
+                <li>
+
+                    <i class="fa-solid fa-users"></i>
+                    Danışanlarım
+
+                </li>
+
+            </a>
+
+            <a href="planlar.html">
+
+                <li>
+
+                    <i class="fa-solid fa-utensils"></i>
+                    Planlar
+
+                </li>
+
+            </a>
+
+            <a href="mesajlar.html">
+
+                <li>
+
+                    <i class="fa-solid fa-message"></i>
+                    Mesajlar
+
+                </li>
+
+            </a>
+
+            <a href="profil2.html">
+
+                <li class="active">
+
+                    <i class="fa-solid fa-user"></i>
+                    Profilim
+
+                </li>
+
+            </a>
+
+        </ul>
+ <div class="sidebar-bottom">
+
+        <a href="index.html">
+
+            <button>
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Çıkış Yap
+
+            </button>
+
+        </a>
+
+    </div>
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main-content">
+
+        <!-- PROFILE TOP -->
+
+        <div class="profile-top-card">
+
+            <div class="profile-left">
+
+                <img
+id="profilFoto"
+class="profile-big-image"
+src="https://randomuser.me/api/portraits/women/44.jpg">
+
+                <div class="profile-info-area">
+
+                    
+<div class="name-row">
+
+    <h1 id="diyetisyenAdi"></h1>
+
+    <div class="online-text">
+        ● Çevrimiçi
+    </div>
+
+</div>
+                        
+
+                    <p>
+                        Uzman Diyetisyen & Sağlıklı Yaşam Koçu
+                    </p>
+
+                    <button
+class="edit-profile-btn"
+
+onclick="document.getElementById('profilModal').style.display='flex'">
+
+    <i class="fa-solid fa-pen"></i>
+
+    Profili Düzenle
+
+</button>
+
+
+                    
+<a href="index.html"
+class="logout-profile-btn">
+
+    <i class="fa-solid fa-right-from-bracket"></i>
+
+    Çıkış Yap
+
+</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- STATS -->
+
+        <div class="profile-stats">
+
+            <!-- CARD -->
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-users"></i>
+
+                <h2 id="danisanSayisi">0</h2>
+
+                <p>Danışan</p>
+
+            </div>
+
+            <!-- CARD -->
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-utensils"></i>
+
+                <h2 id="planSayisi">0</h2>
+
+                <p>Plan</p>
+
+            </div>
+
+            <!-- CARD -->
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-message"></i>
+
+                <h2 id="mesajSayisi">0</h2>
+
+                <p>Mesaj</p>
+
+            </div>
+
+            <!-- CARD -->
+
+            
+
+        </div>
+
+        <!-- PROFILE GRID -->
+
+        <div class="profile-grid">
+
+            <!-- ABOUT -->
+
+            <div class="profile-box">
+
+                <h2>Hakkımda 📝</h2>
+
+                <p class="about-text">
+
+Beslenme ve sağlıklı yaşam alanında
+danışanlarına özel programlar
+ hazırlayan
+uzman diyetisyen.
+
+</p>
+
+            </div>
+
+            <!-- INFO -->
+
+            <div class="profile-box">
+
+                <h2>Bilgiler 📋</h2>
+
+                <ul class="profile-info-list">
+
+                    <li>
+
+                        <strong>E-mail:</strong>
+
+                        <span id="emailBilgi">
+ela@gmail.com
+</span>
+
+                    </li>
+
+                    <li>
+
+                        <strong>Telefon:</strong>
+
+                        <span id="telefonBilgi">
++90 542 222 22 22
+</span>
+
+                    </li>
+
+                    <li>
+
+                        <strong>Uzmanlık:</strong>
+
+                        <span id="uzmanlikBilgi">
+Kilo Yönetimi & Sporcu Beslenmesi
+</span>
+
+                    </li>
+
+                    <li>
+                        <strong>Çalışma Saatleri:</strong>
+
+                        <span id="saatBilgi">
+09:00 - 18:00
+</span>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    fetch("http://localhost:3000/toplam-danisan/7")
+
+.then(res => res.json())
+
+.then(data => {
+
+    document.getElementById(
+        "danisanSayisi"
+    ).innerText = data.toplam;
+
+});
+
+fetch("http://localhost:3000/plan-sayisi/7")
+
+.then(res => res.json())
+
+.then(data => {
+
+    document.getElementById(
+        "planSayisi"
+    ).innerText = data.toplamPlan;
+
+});
+
+let mesajSayisi = 0;
+
+for(let i = 1; i <= 20; i++){
+
+    const mesaj = localStorage.getItem(
+
+        "kullanicidanMesaj_" + i
+
+    );
+
+    if(mesaj){
+
+        mesajSayisi++;
+
+    }
+
+}
+
+document.getElementById(
+    "mesajSayisi"
+).innerText = mesajSayisi;
+
+const kullaniciAdi =
+localStorage.getItem("kullaniciAdi");
+
+if(kullaniciAdi){
+
+    document
+    .getElementById("diyetisyenAdi")
+    .innerText = kullaniciAdi;
+
+}
+
+function profilKaydet(){
+
+    const profilBilgileri = {
+
+        ad:
+        document.getElementById("adInput").value,
+
+        foto:
+document.getElementById("fotoInput").value,
+
+        hakkimda:
+        document.getElementById("hakkimdaInput").value,
+
+        email:
+        document.getElementById("emailInput").value,
+
+        telefon:
+        document.getElementById("telefonInput").value,
+
+        uzmanlik:
+        document.getElementById("uzmanlikInput").value,
+
+        saat:
+        document.getElementById("saatInput").value
+
+    };
+
+    const kullaniciAdi =
+    localStorage.getItem("kullaniciAdi");
+
+    localStorage.setItem(
+
+        "profil_" + kullaniciAdi,
+
+        JSON.stringify(profilBilgileri)
+
+    );
+
+    document.getElementById(
+        "diyetisyenAdi"
+    ).innerText = profilBilgileri.ad;
+
+    document.getElementById(
+    "profilFoto"
+).src = profilBilgileri.foto;
+
+    document.querySelector(
+        ".about-text"
+    ).innerText = profilBilgileri.hakkimda;
+
+    document.getElementById(
+        "emailBilgi"
+    ).innerText = profilBilgileri.email;
+
+    document.getElementById(
+        "telefonBilgi"
+    ).innerText = profilBilgileri.telefon;
+
+    document.getElementById(
+        "uzmanlikBilgi"
+    ).innerText = profilBilgileri.uzmanlik;
+
+    document.getElementById(
+        "saatBilgi"
+    ).innerText = profilBilgileri.saat;
+
+    document.getElementById(
+        "profilModal"
+    ).style.display = "none";
+
+}
+
+const aktifKullanici =
+localStorage.getItem("kullaniciAdi");
+
+const kayitliProfil =
+localStorage.getItem(
+
+    "profil_" + aktifKullanici
+
+);
+
+if(kayitliProfil){
+
+    const profil =
+    JSON.parse(kayitliProfil);
+
+    document.getElementById(
+        "diyetisyenAdi"
+    ).innerText = profil.ad;
+
+    document.getElementById(
+    "profilFoto"
+).src = profil.foto;
+
+    document.querySelector(
+        ".about-text"
+    ).innerText = profil.hakkimda;
+
+    document.getElementById(
+        "emailBilgi"
+    ).innerText = profil.email;
+
+    document.getElementById(
+        "telefonBilgi"
+    ).innerText = profil.telefon;
+
+    document.getElementById(
+        "uzmanlikBilgi"
+    ).innerText = profil.uzmanlik;
+
+    document.getElementById(
+        "saatBilgi"
+    ).innerText = profil.saat;
+
+}
+    
+</script>
+
+<div id="profilModal" class="profil-modal">
+
+    <div class="profil-modal-box">
+
+        <h2>Profili Düzenle ✨</h2>
+
+        <input
+        type="text"
+        id="adInput"
+        placeholder="Ad Soyad">
+
+        <input
+type="text"
+id="fotoInput"
+placeholder="Profil Fotoğraf Linki">
+
+        <textarea
+        id="hakkimdaInput"
+        placeholder="Hakkımda"></textarea>
+
+        <input
+        type="email"
+        id="emailInput"
+        placeholder="E-mail">
+
+        <input
+        type="text"
+        id="telefonInput"
+        placeholder="Telefon">
+
+        <input
+        type="text"
+        id="uzmanlikInput"
+        placeholder="Uzmanlık Alanı">
+
+        <input
+        type="text"
+        id="saatInput"
+        placeholder="Çalışma Saatleri">
+
+        <div class="modal-buttons">
+
+            <button onclick="profilKaydet()">
+                Kaydet
+            </button>
+
+            <button
+            onclick="document.getElementById('profilModal').style.display='none'">
+
+                İptal
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

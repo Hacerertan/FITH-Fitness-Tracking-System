@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Mesajlar | FitH</title>
+
+    <link rel="stylesheet"
+    href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h2>FitH</h2>
+
+        </div>
+
+        <ul>
+
+            <a href="diyetisyen.html">
+
+                <li>
+
+                    <i class="fa-solid fa-house"></i>
+                    Ana Sayfa
+
+                </li>
+
+            </a>
+
+            <a href="danisanlar.html">
+
+                <li>
+
+                    <i class="fa-solid fa-users"></i>
+                    Danışanlarım
+
+                </li>
+
+            </a>
+
+            <a href="planlar.html">
+
+                <li>
+
+                    <i class="fa-solid fa-utensils"></i>
+                    Planlar
+
+                </li>
+
+            </a>
+
+            <a href="mesajlar.html">
+
+                <li class="active">
+
+                    <i class="fa-solid fa-message"></i>
+                    Mesajlar
+
+                </li>
+
+            </a>
+
+            <a href="profil2.html">
+
+                <li>
+
+                    <i class="fa-solid fa-user"></i>
+                    Profilim
+
+                </li>
+
+            </a>
+ <div class="sidebar-bottom">
+
+        <a href="index.html">
+
+            <button>
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Çıkış Yap
+
+            </button>
+
+        </a>
+
+    </div>
+        </ul>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main-content">
+
+        <div class="clients-header">
+
+            <div>
+
+                <h1>Mesajlar 💬</h1>
+
+                <p>
+                    Danışanların ile iletişim kur.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- CHAT -->
+
+        <div class="chat-container">
+
+            
+
+            <div class="chat-sidebar">
+
+    <div class="chat-search">
+
+        <i class="fa-solid fa-search"></i>
+
+        <input
+        type="text"
+        placeholder="Danışan ara...">
+
+    </div>
+
+    <div id="danisanListesi"></div>
+
+</div>
+
+                
+
+                
+
+                
+
+            <!-- RIGHT -->
+
+            <div class="chat-content">
+
+                <!-- TOP -->
+
+                <div class="chat-top">
+
+                    <div class="chat-profile">
+
+                        <img
+                        id="chatImage"
+                        src="https://randomuser.me/api/portraits/women/44.jpg">
+
+                        <div>
+
+                            <h3 id="chatName">
+                                Hacer Yılmaz
+                            </h3>
+
+                            <span>
+                                Çevrimiçi
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- MESSAGES -->
+
+                <div
+                class="messages-area"
+                id="messagesArea">
+
+                    <div class="message received">
+
+                        Merhaba hocam 👋
+
+                    </div>
+
+                    <div class="message sent">
+
+                        Merhaba 😊
+                        Nasılsın?
+
+                    </div>
+
+                </div>
+
+                <!-- INPUT -->
+
+                <div class="message-input-area">
+
+                    <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Mesaj yaz...">
+
+                    <button
+                    onclick="sendMessage()">
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    
+
+const diyetisyenAdi =
+localStorage.getItem(
+    "aktifDiyetisyen"
+) || "Diyetisyen";
+
+const diyetisyenId = 7;
+let activeChat = "";
+
+let sohbetler =
+JSON.parse(
+    localStorage.getItem(
+        "sohbetler"
+    )
+) || {};
+
+async function danisanlariGetir(){
+
+    const response = await fetch(
+
+        `http://localhost:3000/danisanlar/${diyetisyenId}`
+
+    );
+
+    const data = await response.json();
+
+    const liste =
+    document.getElementById(
+        "danisanListesi"
+    );
+
+    liste.innerHTML = "";
+
+    data.forEach(kullanici => {
+
+        liste.innerHTML += `
+
+        <div class="chat-user"
+
+        onclick="openChat(
+'${kullanici.ad} ${kullanici.soyad}',
+'https://randomuser.me/api/portraits/men/${kullanici.kullanici_id}.jpg',
+'Merhaba 👋',
+${kullanici.kullanici_id}
+)"
+        >
+
+            <img src="https://randomuser.me/api/portraits/men/${kullanici.kullanici_id}.jpg">
+
+            <div>
+
+                <h4>
+                    ${kullanici.ad}
+                    ${kullanici.soyad}
+                </h4>
+
+                <p>
+                    Danışan
+                </p>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+danisanlariGetir();
+
+
+function openChat(name,image,lastMessage,userId){
+
+    activeChat = userId;
+
+
+    document.getElementById(
+        "chatName"
+    ).innerText = name;
+
+    document.getElementById(
+        "chatImage"
+    ).src = image;
+
+    const messagesArea =
+document.getElementById(
+    "messagesArea"
+);
+
+if(!sohbetler[activeChat]){
+
+    sohbetler[activeChat] = `
+
+        <div class="message received">
+            ${lastMessage}
+        </div>
+    `;
+}
+
+messagesArea.innerHTML =
+sohbetler[activeChat];
+const kullaniciMesaji =
+JSON.parse(
+
+    localStorage.getItem(
+
+        "kullanicidanMesaj_" +
+        activeChat
+
+    )
+
+);
+
+if(kullaniciMesaji){
+
+    messagesArea.innerHTML += `
+
+    <div class="message received">
+
+        ${kullaniciMesaji.mesaj}
+
+    </div>
+
+    `;
+
+}
+}
+
+/* SEND MESSAGE */
+function sendMessage(){
+
+    const input =
+    document.getElementById(
+        "messageInput"
+    );
+
+    const message =
+    input.value.trim();
+
+    if(message === "") return;
+
+    const messagesArea =
+    document.getElementById(
+        "messagesArea"
+    );
+
+    sohbetler[activeChat] += `
+
+    <div class="message sent">
+        ${message}
+    </div>
+
+`;
+
+    messagesArea.innerHTML =
+    sohbetler[activeChat];
+
+    
+    /* KAYDET */
+
+    localStorage.setItem(
+        "sohbetler",
+        JSON.stringify(sohbetler)
+    );
+    /* KULLANICI PANELI ICIN */
+
+   localStorage.setItem(
+
+    "diyetisyenMesaji_" + activeChat,
+
+    JSON.stringify({
+
+        kisi: diyetisyenAdi,
+
+mesaj: message
+    })
+
+);
+    input.value = "";
+
+    messagesArea.scrollTop =
+    messagesArea.scrollHeight;
+
+}
+
+</script>
+
+</body>
+
+</html>

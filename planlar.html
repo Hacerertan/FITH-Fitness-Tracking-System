@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Planlar | FitH</title>
+
+    <link rel="stylesheet"
+    href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h2>FitH</h2>
+
+        </div>
+
+        <ul>
+
+            <a href="diyetisyen.html">
+                <li>
+                    <i class="fa-solid fa-house"></i>
+                    Ana Sayfa
+                </li>
+            </a>
+
+            <a href="danisanlar.html">
+                <li>
+                    <i class="fa-solid fa-users"></i>
+                    Danışanlarım
+                </li>
+            </a>
+
+            <a href="planlar.html">
+                <li class="active">
+                    <i class="fa-solid fa-utensils"></i>
+                    Planlar
+                </li>
+            </a>
+
+            <a href="mesajlar.html">
+                <li>
+                    <i class="fa-solid fa-message"></i>
+                    Mesajlar
+                </li>
+            </a>
+
+            <a href="profil2.html">
+                <li>
+                    <i class="fa-solid fa-user"></i>
+                    Profilim
+                </li>
+            </a>
+ <div class="sidebar-bottom">
+
+        <a href="index.html">
+
+            <button>
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Çıkış Yap
+
+            </button>
+
+        </a>
+
+    </div>
+        </ul>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main-content">
+
+        <!-- TOP -->
+
+        <div class="clients-header">
+
+            <div>
+
+                <h1>Beslenme Planları 🥗</h1>
+
+                <p>
+                    Danışanların için özel plan oluştur.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- PLAN CREATE -->
+
+        <div class="plan-card">
+
+            <h2>Yeni Plan Oluştur</h2>
+
+            <div class="plan-row">
+
+                <div class="plan-group">
+
+                    <label>Danışan Seç</label>
+
+                    <select id="danisanSelect">
+
+                        <option value="1">Hacer Yılmaz</option>
+<option value="4">eda karaman</option>
+<option value="6">suat birtan</option>
+<option value="8">çağatay deligöz</option>
+<option value="9">cemre tokgöz</option>
+
+                    </select>
+
+                </div>
+
+                <div class="plan-group">
+
+                    <label>Plan Türü</label>
+
+                    <select id="planTuru">
+
+                        <option>Kilo Verme</option>
+                        <option>Kas Kazanımı</option>
+                        <option>Kilo Koruma</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="plan-group">
+
+                <label>Beslenme Planı</label>
+
+                <textarea id="planDetayi"
+                placeholder="Plan detaylarını yaz..."></textarea>
+
+            </div>
+
+            <button onclick="planiKaydet()">
+    Planı Kaydet
+</button>
+
+                
+
+        </div>
+
+        <!-- READY TEMPLATES -->
+
+        <div class="ready-plans">
+
+            <div class="section-title">
+
+                <h2>Hazır Plan Şablonları 🍽️</h2>
+
+                <p>
+                    Hızlıca plan oluştur.
+                </p>
+
+            </div>
+
+            <div class="template-grid">
+
+                <!-- CARD -->
+
+                <div class="template-card">
+
+                    <div class="template-icon">
+                        🥗
+                    </div>
+
+                    <h3>Kilo Verme</h3>
+
+                    <p>
+                        Düşük kalorili sağlıklı beslenme planı.
+                    </p>
+
+                    <button onclick="hazirPlanSec('Kilo Verme')">
+    Planı Kullan
+</button>
+
+                </div>
+
+                <!-- CARD -->
+
+                <div class="template-card">
+
+                    <div class="template-icon">
+                        💪
+                    </div>
+
+                    <h3>Kas Kazanımı</h3>
+
+                    <p>
+                        Protein ağırlıklı sporcu beslenmesi.
+                    </p>
+
+                    <button onclick="hazirPlanSec('Kas Kazanımı')">
+    Planı Kullan
+</button>
+
+                </div>
+
+                <!-- CARD -->
+
+                <div class="template-card">
+
+                    <div class="template-icon">
+                        ⚖️
+                    </div>
+
+                    <h3>Kilo Koruma</h3>
+
+                    <p>
+                        Dengeli beslenme düzeni.
+                    </p>
+
+                    <button onclick="hazirPlanSec('Kilo Koruma')">
+    Planı Kullan
+</button>
+
+                </div>
+
+                <!-- CARD -->
+
+                <div class="template-card">
+
+                    <div class="template-icon">
+                        🍎
+                    </div>
+
+                    <h3>Diyabet Planı</h3>
+
+                    <p>
+                        Şeker dengesi odaklı plan.
+                    </p>
+
+                    <button onclick="hazirPlanSec('Diyabet Planı')">
+    Planı Kullan
+</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+   
+
+</div>
+
+<script>
+
+async function planiKaydet(){
+
+    const kullaniciId =
+    document.getElementById("danisanSelect").value;
+
+    const planTuru =
+    document.getElementById("planTuru").value;
+
+    const planDetayi =
+    document.getElementById("planDetayi").value;
+
+    const diyetisyenId = 7;
+
+    const response = await fetch(
+        "http://localhost:3000/plan-kaydet",
+        {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type":
+                "application/json"
+
+            },
+
+            body: JSON.stringify({
+
+                diyetisyenId,
+                kullaniciId,
+                planTuru,
+                planDetayi
+
+            })
+
+        }
+    );
+
+    const data = await response.json();
+
+    if(data.success){
+
+        alert("Plan kaydedildi 😎");
+
+    }
+
+    else{
+
+        alert("Hata oluştu");
+
+    }
+
+}
+function hazirPlanSec(tur){
+
+    const planTuru =
+    document.getElementById("planTuru");
+
+    const planDetayi =
+    document.getElementById("planDetayi");
+
+    planTuru.value = tur;
+
+    if(tur == "Kilo Verme"){
+
+        planDetayi.value = `
+• Şekerli içecek tüketimi azaltılmalı.
+• Günlük 2 litre su içilmeli.
+• Haftada 3 gün yürüyüş yapılmalı.
+• Akşam öğünleri hafif tutulmalı.
+`;
+
+    }
+
+    else if(tur == "Kas Kazanımı"){
+
+        planDetayi.value = `
+• Protein tüketimi artırılmalı.
+• Antrenman sonrası öğün atlanmamalı.
+• Günlük kalori fazlası alınmalı.
+• Yumurta ve tavuk tüketimi artırılmalı.
+`;
+
+    }
+
+    else if(tur == "Kilo Koruma"){
+
+        planDetayi.value = `
+• Öğün düzeni korunmalı.
+• Günlük su tüketimi devam etmeli.
+• Haftada en az 2 gün egzersiz yapılmalı.
+• Fast-food tüketimi azaltılmalı.
+`;
+
+    }
+
+    else if(tur == "Diyabet Planı"){
+
+        planDetayi.value = `
+• Şeker tüketimi azaltılmalı.
+• Beyaz ekmek yerine tam tahıl tercih edilmeli.
+• Öğün saatleri düzenli olmalı.
+• Gazlı içeceklerden kaçınılmalı.
+`;
+
+    }
+
+}
+fetch("http://localhost:3000/danisanlar/7")
+
+.then(res => res.json())
+
+.then(data => {
+
+    const select =
+    document.getElementById("danisanSelect");
+
+    select.innerHTML = "";
+
+    data.forEach(kullanici => {
+
+        select.innerHTML += `
+
+            <option value="${kullanici.kullanici_id}">
+
+                ${kullanici.ad} ${kullanici.soyad}
+
+            </option>
+
+        `;
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

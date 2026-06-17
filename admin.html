@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Yönetici Paneli | FitH</title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+    href="style.css">
+
+    <!-- ICON -->
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            <h2>FitH</h2>
+
+        </div>
+
+        <ul>
+
+            <a href="admin.html">
+
+                <li class="active">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    Dashboard
+
+                </li>
+
+            </a>
+
+             <a href="index.html">
+
+            <button>
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Çıkış Yap
+
+            </button>
+
+        </a>
+
+
+        </ul>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main-content">
+
+        <!-- HEADER -->
+
+        <div class="clients-header">
+
+            <div>
+
+                <h1>Yönetici Paneli 👑</h1>
+
+                <p>
+                    Sistem kontrol ekranına hoş geldiniz.
+                </p>
+
+            </div>
+
+        </div>
+<!-- ADMIN TABS -->
+<!-- SEARCH -->
+
+<div class="admin-search">
+
+    <i class="fa-solid fa-search"></i>
+
+    <input
+    type="text"
+    placeholder="Kullanıcı veya diyetisyen ara...">
+
+</div>
+<div class="admin-tabs">
+
+    <button
+class="tab-btn active-tab"
+onclick="kullanicilariGetir(this)">
+
+    Kullanıcılar
+
+</button>
+
+    <button
+class="tab-btn"
+onclick="showDietitians(this)">
+    Diyetisyenler
+</button>
+
+    <button
+    class="tab-btn"
+    onclick="showTab('activityTab', this)">
+
+        Aktiviteler
+
+    </button>
+
+</div>
+
+<!-- USERS -->
+
+<div
+class="tab-content"
+id="usersTab">
+
+    <div id="kullaniciListesi"></div>
+
+</div>
+
+
+
+<!-- ACTIVITY -->
+
+<div
+class="tab-content"
+id="activityTab"
+style="display:none;">
+
+</div>
+        <!-- STATS -->
+
+        <div class="admin-stats">
+
+            <!-- CARD -->
+
+            <div class="admin-card">
+
+                <i class="fa-solid fa-users"></i>
+
+                <h2 id="toplamKullanici">0</h2>
+
+                <p>Toplam Kullanıcı</p>
+
+            </div>
+
+            <!-- CARD -->
+
+            <div class="admin-card">
+
+                <i class="fa-solid fa-user-doctor"></i>
+
+                <h2 id="toplamDiyetisyen">0</h2>
+
+                <p>Diyetisyen</p>
+
+            </div>
+
+            <!-- CARD -->
+
+            <div class="admin-card">
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                <h2 id="toplamPlan">0</h2>
+
+                <p>Plan Oluşturuldu</p>
+
+            </div>
+
+            <!-- CARD -->
+
+            
+
+        </div>
+
+        <!-- SYSTEM STATUS -->
+
+        <div class="admin-box">
+
+            <h2>Sistem Durumu 📊</h2>
+
+            <div class="system-item">
+
+                <span>Sunucu Durumu</span>
+
+                <strong class="online-system">
+                    Aktif
+                </strong>
+
+            </div>
+
+            <div class="system-item">
+
+                <span>Veritabanı</span>
+
+                <strong class="online-system">
+                    Bağlı
+                </strong>
+
+            </div>
+
+            <div class="system-item">
+
+                <span>Aktif Kullanıcı</span>
+
+                <strong>
+                    17
+                </strong>
+
+            </div>
+
+        </div>
+
+        <!-- ACTIVITIES -->
+
+        <div class="admin-box">
+
+            <h2>Son Aktiviteler ⚡</h2>
+
+            <div class="activity-item">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <p>
+                    Yeni kullanıcı kaydı oluşturuldu.
+                </p>
+
+            </div>
+
+            <div class="activity-item">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <p>
+                    Yeni beslenme planı oluşturuldu.
+                </p>
+
+            </div>
+
+            <div class="activity-item">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <p>
+                    Diyetisyen profili güncellendi.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<script>
+
+
+function showTab(tabId, buttonElement){
+
+    const tabs =
+    document.querySelectorAll(
+        ".tab-content"
+    );
+
+    tabs.forEach(tab => {
+
+        tab.style.display = "none";
+
+    });
+
+    document.getElementById(
+        tabId
+    ).style.display = "block";
+
+    const buttons =
+    document.querySelectorAll(
+        ".tab-btn"
+    );
+
+    buttons.forEach(btn => {
+
+        btn.classList.remove(
+            "active-tab"
+        );
+
+    });
+
+    buttonElement.classList.add(
+        "active-tab"
+    );
+
+}
+
+async function kullanicilariGetir(buttonElement){
+
+    showTab("usersTab", buttonElement);
+
+    const response = await fetch(
+        "http://localhost:3000/tum-kullanicilar"
+    );
+
+    const kullanicilar =
+    await response.json();
+
+    const alan =
+document.getElementById(
+    "kullaniciListesi"
+);
+
+    alan.innerHTML = "";
+
+    kullanicilar.forEach(kullanici => {
+
+        alan.innerHTML += `
+
+        <div class="admin-user-card">
+
+            <div class="admin-user-left">
+
+                <img
+                src="https://i.pravatar.cc/150?img=${kullanici.kullanici_id}">
+
+                <div>
+
+                    <h3>
+                        ${kullanici.ad}
+                        ${kullanici.soyad}
+                    </h3>
+
+                    <p>Kullanıcı</p>
+
+                </div>
+
+            </div>
+
+            <button
+            class="sil-btn"
+            onclick="kullaniciSil(${kullanici.kullanici_id})">
+
+                Kayıt Sil
+
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+async function kullaniciSil(id){
+
+    const eminMisiniz =
+    confirm("Bu kullanıcı silinsin mi?");
+
+    if(!eminMisiniz){
+
+        return;
+
+    }
+
+    try{
+
+        const response = await fetch(
+
+            `http://localhost:3000/kullanici-sil/${id}`,
+
+            {
+
+                method: "DELETE"
+
+            }
+
+        );
+
+        const data =
+        await response.json();
+
+        if(data.success){
+
+            alert("Kayıt başarıyla silindi 😎");
+
+            location.reload();
+
+        }
+
+        else{
+
+            alert("Silme işlemi başarısız 😭");
+
+        }
+
+    }
+
+    catch(err){
+
+        console.log(err);
+
+        alert("Sunucu hatası");
+
+    }
+
+}
+async function showDietitians(buttonElement){
+
+    const response = await fetch(
+        "http://localhost:3000/tum-diyetisyenler2"
+    );
+
+    const diyetisyenler =
+    await response.json();
+
+    const alan =
+document.getElementById(
+    "kullaniciListesi"
+);
+
+    alan.innerHTML = "";
+
+    diyetisyenler.forEach(diyetisyen => {
+
+        alan.innerHTML += `
+
+<div class="admin-user-card">
+
+    <div class="admin-user-left">
+
+        <img
+src="https://i.pravatar.cc/150?img=${diyetisyen.kullanici_id}">
+
+        <div>
+
+            <h3>
+                ${diyetisyen.ad}
+${diyetisyen.soyad}
+            </h3>
+
+            <p>Kullanıcı</p>
+
+        </div>
+
+    </div>
+
+    <button
+    class="sil-btn"
+   onclick="kullaniciSil(${diyetisyen.kullanici_id})">
+
+        Kayıt Sil
+
+    </button>
+
+</div>
+
+`;
+
+    });
+
+}
+
+kullanicilariGetir(
+    document.querySelectorAll(".tab-btn")[0]
+);
+
+async function adminIstatistik(){
+
+    const response = await fetch(
+        "http://localhost:3000/admin-istatistik"
+    );
+
+    const data = await response.json();
+
+    document.getElementById(
+        "toplamKullanici"
+    ).innerText =
+    data.toplamKullanici;
+
+    document.getElementById(
+        "toplamDiyetisyen"
+    ).innerText =
+    data.toplamDiyetisyen;
+
+    document.getElementById(
+        "toplamPlan"
+    ).innerText =
+    data.toplamPlan;
+
+}
+
+adminIstatistik();
+
+</script>
+</body>
+
+</html>
